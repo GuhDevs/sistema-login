@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Login</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<form action="login.php" method="POST" class="card">
+    <h1>Login</h1>
+
+    <input type="email" name="email" placeholder="Email" required>
+    <input type="password" name="senha" placeholder="Senha" required>
+
+    <button type="submit">Entrar</button>
+
+    <a href="cadastro.html">Criar conta</a>
+</form>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+
+if (params.get("error") == "1") {
+    alert("Usuário não encontrado");
+}
+
+if (params.get("error") == "2") {
+    alert("Senha incorreta");
+}
+</script>
+
+<script src="validation.js"></script>
+</body>
+</html>
